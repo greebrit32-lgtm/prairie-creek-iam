@@ -15,3 +15,4 @@ Takeaways from end-of-session practice questions (questions written by my AI tut
 
 | Date | Topic | Key takeaway |
 |---|---|---|
+| 2026-11-15 | Week 1: break-glass accounts, -WhatIf, attribute-based groups, Graph least privilege, separate admin account | `-WhatIf` changes **nothing** (not even disabled accounts); it only previews |
