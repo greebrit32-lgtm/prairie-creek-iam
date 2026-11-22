@@ -67,11 +67,20 @@ Each entry: **Problem** → **What we set** → **Why** → **What I'd improve**
 - **What we set:** Created the group by hand (security, assigned, not role-assignable), then ran the same script:
   dry run predicted 6 (2 Campus Admins + 4 Teachers, 4 students excluded), real run added exactly 6. Verified
   independently by filtering Users on Department and comparing job titles to the group. Evidence EV-006.
-- **Finding:** The group has **no owner**. Bluebonnet (created the same way two days earlier) got britt.admin as owner
-  automatically; this one did not, and its audit log has no "Add owner to group" entry. Two groups built the same way
-  ended up different, which is why we verify instead of assuming.
+- **Finding:** The group has **no owner** (its audit log has no "Add owner to group" entry). The portal does **not**
+  add the creator as owner automatically: Bluebonnet and Mesquite have owners only because one was added by hand in
+  the New group form. An earlier note here and in the EV-005 register row wrongly said it was automatic; corrected
+  2026-11-22. Owners exist only when someone sets them on purpose, so it belongs on the group-creation checklist.
 - **Why it matters:** Access reviews can be assigned to group owners (Week 4). With no owner there is no accountable
   person for membership; Global Admins can still manage it, so access stays controlled (3.1.1 / 3.1.2 still partial).
 - **Decision:** Don't patch one group now. In Week 4, set owners for all three campus groups together, with the campus
   principal (Campus Admin) as business owner, since they know who actually works there.
 - **Lesson:** Preview auto-saves markup into the open file. Redact a duplicate (Finder ⌘D), never the capture itself.
+
+## 2026-11-22 — "Mesquite Elementary - Staff" (third campus, done solo)
+- **What happened:** Created by hand with an owner added in the form. The script refused to run: "found 0." A read-only
+  name check showed the group saved as `"Mesquite Elementary "` (missing " - Staff", plus a trailing space). Renamed by
+  typing it fresh; re-check confirmed 27 characters, no trailing space.
+- **Lesson:** Third trailing-space incident. The script's exact-name match turned a silent typo into a safe, loud stop.
+  Also ran the real command (no -WhatIf) by mistake twice; the name check stopped it before any change. Read the
+  command once before Enter: dry run first, always.
