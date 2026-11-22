@@ -134,4 +134,8 @@ Week 1, in progress (started 2026-11-09).
   "Mesquite Elementary - Staff" by hand and fill them with the script → then start Week 2 (activate P2 trial day 1).
 - Done 2026-11-17: quiz logged; EV-005 (Bluebonnet audit trail: JSON + 3 redacted screenshots) committed and pushed.
   Preview auto-saved markup into raw files once; restored from version history, hashes re-verified. Duplicate before redacting.
+- Done 2026-11-17 to 11-22: all three campus staff groups built and filled by script (EV-006 High School 6/6, EV-007
+  Mesquite 4/4, done solo). High School group has NO owner (others have britt.admin, added by hand; the portal does
+  not add owners automatically). Set owners for all three in Week 4 (campus principal as business owner).
+- Next: commit EV-007 → Week 1 wrap-up quiz → start Week 2 (activate P2 trial on day 1).
 - Copy-paste into portal name fields has added trailing spaces twice: type names by hand.
