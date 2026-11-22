@@ -61,3 +61,17 @@ Each entry: **Problem** → **What we set** → **Why** → **What I'd improve**
   (same as EV-002); fixed. Dry runs paid for themselves twice.
 - **What I'd improve:** A dedicated attribute for staff vs. student (e.g., employeeType) instead of excluding a job
   title; replace with dynamic groups in Week 3.
+
+## 2026-11-17 — "Prairie Creek High School - Staff" (second campus run) and the missing owner
+- **Problem:** Each campus needs its own staff group so campus resources can be granted to a group, not to individuals.
+- **What we set:** Created the group by hand (security, assigned, not role-assignable), then ran the same script:
+  dry run predicted 6 (2 Campus Admins + 4 Teachers, 4 students excluded), real run added exactly 6. Verified
+  independently by filtering Users on Department and comparing job titles to the group. Evidence EV-006.
+- **Finding:** The group has **no owner**. Bluebonnet (created the same way two days earlier) got britt.admin as owner
+  automatically; this one did not, and its audit log has no "Add owner to group" entry. Two groups built the same way
+  ended up different, which is why we verify instead of assuming.
+- **Why it matters:** Access reviews can be assigned to group owners (Week 4). With no owner there is no accountable
+  person for membership; Global Admins can still manage it, so access stays controlled (3.1.1 / 3.1.2 still partial).
+- **Decision:** Don't patch one group now. In Week 4, set owners for all three campus groups together, with the campus
+  principal (Campus Admin) as business owner, since they know who actually works there.
+- **Lesson:** Preview auto-saves markup into the open file. Redact a duplicate (Finder ⌘D), never the capture itself.

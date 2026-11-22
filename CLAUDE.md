@@ -109,6 +109,8 @@ Every week: capture evidence for that week's features before moving on (see Evid
 ```
 After every session, update `docs/decisions.md`, `docs/screenshots-checklist.md`,
 `docs/sc300-log.md`, and `evidence/evidence-register.csv`, then suggest a git commit message.
+Once I approve, commit **and push** (a commit only saves locally; check `git status -sb` shows nothing ahead of origin).
+Before any push, check that no `evidence/raw/` file, local config, or real tenant domain is in what's being pushed.
 
 ## Current status
 Week 1, in progress (started 2026-11-09).
@@ -130,4 +132,6 @@ Week 1, in progress (started 2026-11-09).
 - Next session (by 2026-11-22, free-tier audit logs keep 7 days): SC-300 quiz on Week 1 (5 questions) → EV-005
   (Bluebonnet group screenshot + audit log entries) → create "Prairie Creek High School - Staff" and
   "Mesquite Elementary - Staff" by hand and fill them with the script → then start Week 2 (activate P2 trial day 1).
+- Done 2026-11-17: quiz logged; EV-005 (Bluebonnet audit trail: JSON + 3 redacted screenshots) committed and pushed.
+  Preview auto-saved markup into raw files once; restored from version history, hashes re-verified. Duplicate before redacting.
 - Copy-paste into portal name fields has added trailing spaces twice: type names by hand.
