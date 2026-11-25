@@ -84,3 +84,35 @@ Each entry: **Problem** → **What we set** → **Why** → **What I'd improve**
 - **Lesson:** Third trailing-space incident. The script's exact-name match turned a silent typo into a safe, loud stop.
   Also ran the real command (no -WhatIf) by mistake twice; the name check stopped it before any change. Read the
   command once before Enter: dry run first, always.
+
+## 2026-11-23 — Entra ID P2 trial: which offer to accept
+- **Problem:** Weeks 2–5 need P1/P2 features (Conditional Access, ID Protection, PIM, access reviews). The free tier has none.
+- **What happened:** The Azure portal Licenses > Try/Buy path no longer gives a card-free trial; it sends you to a
+  Microsoft 365 checkout. The first offer found was "one month free with payment details": $10.50/user/month,
+  1-year subscription, converting to paid automatically on 2026-12-23. Declined.
+- **What we set:** The in-admin-center "Microsoft Entra ID P2 Trial": 1-month term, 100 licenses, $0. The card is
+  used only for identity verification, and the trial does not convert to paid. "Try now" stayed disabled until the
+  organization's Sold-to address was completed. Evidence EV-008.
+- **Why:** Same features, no automatic charge, and it fits the $5 budget rule. Trial ends about 2026-12-23, so
+  Weeks 2–5 (and the Agent ID chapter after Week 3) must fit inside it; PIM can move earlier if needed.
+- **What I'd improve:** Read the offer's fine print before Next, every time: "with payment details" plus
+  "1-year subscription" means auto-renewal. Also check Billing > Licenses, not Your products, to see what the
+  tenant owns (Your products filters by billing account).
+
+## 2026-11-24 — Group-based licensing with a dynamic group
+- **Problem:** 100 P2 licenses do nothing until assigned. Assigning per user doesn't scale and misses new hires.
+- **What we set:** "PCISD - Entra ID P2 Licensed", a Dynamic User security group (not role-assignable, owner
+  britt.admin) with the rule `(user.userType -eq "Member") -and (user.accountEnabled -eq true) -and
+  (user.userPrincipalName -notStartsWith "pcisd-ea")`. Validated before saving (britt.green in, a student in,
+  pcisd-ea01 out). 36 members, reconciled as 38 users − 2 break-glass. P2 attached to the group: 36 assigned,
+  0 errors. Evidence EV-009, EV-010.
+- **Why:** Joiner/leaver automation for licenses: a new account is licensed on day one, and a disabled account
+  drops out of the group and frees its license. Break-glass accounts stay untouched (never-modify rule).
+- **Findings:** (1) Microsoft moved group license assignment to the Microsoft 365 admin center in 2026; the Entra
+  group Licenses blade is read-only now. (2) Prediction was 2 errors (britt.green and Gmail, made outside the CSV);
+  actual 0, likely because group-based licensing falls back to the tenant country when usage location is
+  missing (not yet verified). (3) The personal Gmail account now holds a P2 license; review it in Week 5 with its
+  Global Admin role. (4) The `pcisd-ea` prefix is now reserved for emergency access accounts.
+- **What I'd improve:** Exclude break-glass accounts by an attribute or an exclusion group rather than a name
+  prefix, so a naming mistake can't license (or unlicense) the wrong account. Verify usage location with a
+  read-only Graph check rather than inferring it.

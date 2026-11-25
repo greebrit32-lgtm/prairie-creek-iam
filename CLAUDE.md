@@ -137,5 +137,14 @@ Week 1, in progress (started 2026-11-09).
 - Done 2026-11-17 to 11-22: all three campus staff groups built and filled by script (EV-006 High School 6/6, EV-007
   Mesquite 4/4, done solo). High School group has NO owner (others have britt.admin, added by hand; the portal does
   not add owners automatically). Set owners for all three in Week 4 (campus principal as business owner).
-- Next: commit EV-007 → Week 1 wrap-up quiz → start Week 2 (activate P2 trial on day 1).
 - Copy-paste into portal name fields has added trailing spaces twice: type names by hand.
+- Week 1 complete (wrap-up quiz, EV-005–007 pushed). Week 2 started 2026-11-23: P2 trial via M365 checkout
+  (card required, auto-converts 2026-12-23 at $10.50/user/mo). Use britt.admin, qty 10, turn recurring billing OFF
+  immediately, screenshot it, re-check on 2026-12-20.
+- Planned chapter "AI Agent Identity Security" (Entra Agent ID, preview) right after Week 3. Britt approved one month
+  of Microsoft Agent 365 (~$15) so Conditional Access/governance for agents can be real; turn recurring billing off at
+  purchase. Re-check Microsoft Learn before starting (docs change often). Resume bullets only for what's actually built.
+- Done 2026-11-23 to 11-24: P2 trial active (the free 1-month offer, not the auto-converting one; ends ~2026-12-23);
+  dynamic group "PCISD - Entra ID P2 Licensed" (36, break-glass excluded); P2 assigned by group, 36/100, 0 errors
+  (EV-008 to EV-010). Group license assignment now lives in the M365 admin center (Entra blade is read-only).
+- Next: Week 2 Step 3, authentication methods (Authenticator, TAP, passkeys), then SSPR, then Conditional Access.
