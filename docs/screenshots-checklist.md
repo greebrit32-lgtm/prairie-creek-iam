@@ -17,4 +17,12 @@
 - [x] Audit log entries for group membership changes (EV-005 JSON + 3 screenshots, EV-006 CSV, EV-007 JSON)
 - [ ] Static groups list
 
+## Week 2
+- [x] P2 trial active, 100 licenses (EV-008, 2026-11-23)
+- [ ] Recurring billing / trial end date on the subscription details page (subscription not shown under Your products yet)
+- [x] Dynamic group rule validation: break-glass excluded (EV-009, 2026-11-24)
+- [x] Dynamic group members, 36 (EV-009, 2026-11-24)
+- [x] P2 assigned to the group, 64 of 100 available (EV-010, 2026-11-24)
+- [ ] Optional: Entra group Licenses page showing P2 state (EV-010 second view)
+
 > Tip: screenshots outside full-screen mode, personal tabs closed; type only the filename in the Save box.
