@@ -116,3 +116,27 @@ Each entry: **Problem** → **What we set** → **Why** → **What I'd improve**
 - **What I'd improve:** Exclude break-glass accounts by an attribute or an exclusion group rather than a name
   prefix, so a naming mistake can't license (or unlicense) the wrong account. Verify usage location with a
   read-only Graph check rather than inferring it.
+
+## 2026-11-27 — Conditional Access prerequisites: break-glass exclusion group, Security Defaults off
+- **Problem:** Conditional Access (CA) can't run while Security Defaults is on, and every CA policy must exclude
+  the two emergency access accounts so a bad policy can never lock out the whole tenant.
+- **What we set:** "CA-Excluded-Breakglass", an assigned (static) security group holding exactly `pcisd-ea01` and
+  `pcisd-ea02`, with **no owners on purpose**. Security Defaults set to Disabled ("planning to use Conditional
+  Access"). Audit log: Add group 6:23:18 PM, members added 6:23:19 PM, Update security defaults 6:41:50 PM.
+  Evidence EV-014 (CA policies 1–3 will be added to the same ID on 2026-11-28).
+- **Why:** One exclusion group means each policy excludes the same object, so a new policy can't forget one account.
+  No owners because anyone who can add members to this group can exempt themselves from every CA policy; with no
+  owners, only admins can change it (least privilege). This is a deliberate exception to "every group gets an owner"
+  (unlike the High School staff group, where the missing owner was an accident). Static membership, not dynamic, so
+  no rule edit can quietly pull accounts in or out.
+- **Findings:** (1) The tenant has had no MFA enforcement since Security Defaults went off at 6:41:50 PM; the gap closes
+  when the CA policies are switched on. Record that time. (2) Done a day ahead of schedule while auth methods
+  (EV-011) and SSPR (EV-012–013) are still open. (3) Audit log shows "Add service principal" failures
+  (SpnValidationException) at 5:42–5:43 PM with successful retries; unrelated, note only. (4) The first redacted
+  security-defaults screenshot missed the admin UPN under "Access management for Azure resources"; caught on
+  review and boxed out before commit.
+- **What I'd improve:** Turn Security Defaults off in the same sitting as creating the report-only policies, to keep the
+  gap short. Consider recreating the exclusion group as role-assignable (that setting can only be chosen at
+  creation), or putting it in a restricted management administrative unit, so only privileged admins can change its
+  members; revisit in Week 5 with PIM. Add a redaction checklist step:
+  scan the middle of the page, not just the edges.
