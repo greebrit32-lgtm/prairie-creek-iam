@@ -140,3 +140,25 @@ Each entry: **Problem** → **What we set** → **Why** → **What I'd improve**
   creation), or putting it in a restricted management administrative unit, so only privileged admins can change its
   members; revisit in Week 5 with PIM. Add a redaction checklist step:
   scan the middle of the page, not just the edges.
+
+## 2026-11-27 — Conditional Access policies CA001–CA003 (created report-only, enforced same night)
+- **Problem:** With Security Defaults off, nothing enforced MFA. Admin accounts are the highest-value target, and legacy
+  protocols (ActiveSync, IMAP/POP) can't do MFA at all, so they bypass it.
+- **What we set:** Three policies, all scoped to All resources and all excluding `CA-Excluded-Breakglass`:
+  CA001 requires MFA for 6 admin roles; CA002 blocks legacy authentication (client apps: Exchange ActiveSync and
+  Other clients) for all users; CA003 requires MFA for all users. Created in report-only, tested with What If, then
+  switched On (~11:49 PM). Evidence EV-014.
+- **What If results:** regular user (britt.green) → CA003 only; admin (britt.admin) → CA001 + CA003; break-glass
+  (Emergency Access 01) → nothing; admin over Exchange ActiveSync → CA002 block also applies. Each policy hits exactly
+  the population it should, and the exclusion holds.
+- **Why enforce early:** The plan said On on 12/1. All four tests passed, britt.admin already has MFA, break-glass is
+  excluded and proven, and the other users are fictional. Enforcing closed a ~5-hour MFA gap instead of a 4-day one.
+  12/1 is now for real sign-in testing and sign-in log evidence.
+- **Mistakes caught:** (1) My instructions listed Policy 2's settings right after Policy 1's, so CA001 briefly had
+  CA002's client-apps condition and Block. Caught on screenshot review before Create; one policy per page from now on.
+  (2) The lockout warning defaults to "Exclude current user"; accepting it would have exempted britt.admin from the
+  admin MFA policy. Always choose "I understand… proceed" when the exclusion group already covers emergency access.
+  (3) CA003 was first saved-ready with no target resources (a policy that covers nothing); caught before Create.
+  (4) CA001 details showed "Client apps: 1 included" — that's how Entra summarizes "not configured" (all client apps).
+- **What I'd improve:** Add a sign-in frequency/authentication-strength layer for admins (phishing-resistant MFA) in the
+  restricted set on 11/30. Bring the personal Gmail Global Admin under review sooner, since it is now in scope of MFA.
