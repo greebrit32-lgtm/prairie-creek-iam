@@ -58,8 +58,10 @@ All people and data are fictional. Never use real student, staff, or district na
   (or add a custom domain) before anything is published.
 - Never write passwords, Temporary Access Pass codes, tenant secrets, or tokens to any file.
   Generated test passwords go to the terminal only, never to disk or git.
-- Never modify the two emergency access ("break-glass") accounts. Every
-  Conditional Access policy must exclude them.
+- Don't modify the two emergency access ("break-glass") accounts unless it's necessary (Britt approved
+  2026-11-24, e.g. upgrading them to passkeys). Any change: explain why, show it, get my OK, capture evidence.
+  Never assign them licenses through rules, add them to policies' scope, or use them for daily work.
+  Every Conditional Access policy must exclude them.
 - Create new Conditional Access policies in **report-only** mode first. Turn one on only after
   we've tested it with the What If tool and I've said yes.
 - Don't create billable Azure resources (VMs, etc.) without asking. Budget alert is $5.
@@ -91,6 +93,30 @@ P2 trial (30 days, one per tenant) gets activated on day 1 of Week 2 — not bef
 | 5 | PIM for Entra roles (eligible, approval, MFA, justification, 4h), PIM for Groups, privileged role review, sign-in/audit logs, one KQL query in Log Analytics, Identity Secure Score, write-up, **finish `compliance/control-mapping.md` and `compliance/poam.md`** | Identity governance; monitoring |
 
 Every week: capture evidence for that week's features before moving on (see Evidence rules).
+
+### Schedule (set 2026-11-24; P2 trial ends ~2026-12-23)
+At the start of each session, check where I am against this and tell me if I'm behind.
+Assumes 60–90 min per evening. Rule: one day = one goal + its evidence logged + a commit.
+
+| Date | Goal |
+|---|---|
+| Wed 11/25 | Week 2 Step 3: auth methods (Authenticator, TAP, passkeys); TAP for britt.green → register Authenticator; break-glass passkey upgrade if we decide it's needed (EV-011) |
+| Thu 11/26 | Off (Thanksgiving). Optional 20 min: leftover Week 1 screenshots |
+| Fri 11/27 | SSPR (scoped to licensed group), custom banned passwords, registration campaign (EV-012–013) |
+| Sat 11/28 | CA policies 1–3 report-only: MFA for admins, block legacy auth, MFA for all users; What If (EV-014) |
+| Sun 11/29 | CA policies 4–5: sign-in risk, user risk (ID Protection); review report-only results (EV-015) |
+| Mon 11/30 | Restricted CA set: auth strength, named location (US only), 4h sign-in frequency, compliant device report-only + POA&M entry (EV-016) |
+| Tue 12/1 | With my OK, report-only → on; test real sign-ins; sign-in log evidence; Week 2 quiz, docs, commit (EV-017) |
+| Dec 2–6 | Week 3 |
+| Dec 7–9 | AI Agent Identity chapter (buy one month of Agent 365 here; recurring billing off) |
+| Dec 10–15 | Week 4 |
+| Dec 16–21 | Week 5, **PIM first** (needs P2) |
+| Dec 20 | Billing check (trial must not convert) |
+| Dec 22 | Buffer |
+
+If a day runs over: finish the evidence, stop, roll the rest forward (Thanksgiving is the Week 2 buffer).
+If 2+ days behind, cut first: passkeys for all users (keep admins + restricted group), registration campaign,
+Week 5 KQL query. Never cut PIM.
 
 ## Repo layout
 ```
