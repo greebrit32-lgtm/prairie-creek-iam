@@ -162,3 +162,33 @@ Each entry: **Problem** → **What we set** → **Why** → **What I'd improve**
   (4) CA001 details showed "Client apps: 1 included" — that's how Entra summarizes "not configured" (all client apps).
 - **What I'd improve:** Add a sign-in frequency/authentication-strength layer for admins (phishing-resistant MFA) in the
   restricted set on 11/30. Bring the personal Gmail Global Admin under review sooner, since it is now in scope of MFA.
+
+## 2026-11-28 — Self-service password reset (SSPR)
+- **Problem:** "I forgot my password" is a top help-desk call, and phone resets let anyone who claims to be a teacher
+  get a new password. SSPR makes users prove who they are with a registered method, and every reset is logged.
+- **What we set:** SSPR = Selected, scoped to the dynamic group "PCISD - Entra ID P2 Licensed" (break-glass excluded by
+  its rule). 1 method required (most fictional users have nothing registered yet; 2 is the target for staff).
+  Security questions left off (weakest method, retiring March 2027); all other methods come from the Authentication
+  methods policy (EV-011). Registration required at sign-in, re-confirm every 180 days. Users notified on reset; all
+  admins notified when another admin resets. Evidence EV-012.
+- **Live test:** britt.green reset through aka.ms/sspr in a private window with one Authenticator code; the SSPR audit
+  log shows each step through "Reset password (self-service): Success" at 7:50:29 PM.
+- **Mistake caught:** the first Properties capture showed Selected with group `00000000-0000-...` (no group saved), so
+  SSPR covered no regular users while looking "on." Re-selected, saved, refreshed, recaptured (audit entry 7:27:46 PM).
+  Rule: after Save, refresh and confirm the setting stuck. Both captures are kept as found-and-fixed evidence.
+- **Open question:** the Administrator Policy page says admins need 1 method, but the banner says admins always need 2.
+  Microsoft documents two methods for admins. Check against Microsoft Learn; the portal contradicting itself is worth logging.
+- **What I'd improve:** Raise staff to 2 methods once registration is widespread. Admin policy still allows Email and
+  SMS (phishable). Break-glass accounts fall under it, so move them to passkeys and add a reset/sign-in alert.
+
+## 2026-11-28 — Custom banned passwords and smart lockout
+- **Problem:** Microsoft's global list blocks common passwords, but not ones specific to us. Staff are tempted by
+  "PrairieCreek2026!", and attackers guess the district, campus, and mascot names first.
+- **What we set:** Enforce custom list = Yes with prairiecreek, pcisd, bluebonnet, mesquite, prairie, creek. Smart
+  lockout kept at 10 attempts / 60 seconds. Windows Server AD protection = No (no on-premises DCs). Evidence EV-013.
+- **How it really works (learned in the quiz):** Entra normalizes the password (lowercase, 1→l, 3→e, 0→o, @→a), then
+  scores it: 1 point per banned word found, 1 per leftover character, 5 needed to pass. So it stops short predictable
+  versions ("Bluebonnet1!" = 3 points, rejected) but not every password that contains the word ("B1u3b0nn3t!2026" = 6,
+  accepted). A banned list supports MFA; it doesn't replace it.
+- **What I'd improve:** Run the rejection test as britt.green (try "Bluebonnet1!") and capture it. Add the mascot and
+  street names once those exist in the district story.
