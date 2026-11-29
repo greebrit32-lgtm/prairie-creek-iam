@@ -24,5 +24,10 @@
 - [x] Dynamic group members, 36 (EV-009, 2026-11-24)
 - [x] P2 assigned to the group, 64 of 100 available (EV-010, 2026-11-24)
 - [ ] Optional: Entra group Licenses page showing P2 state (EV-010 second view)
+- [x] SSPR Properties (before: empty group; after: P2 Licensed group), Authentication methods, Registration, Notifications, Administrator Policy (EV-012, 2026-11-28)
+- [x] SSPR live test: reset confirmation + SSPR audit log (EV-012, 2026-11-28)
+- [x] Password protection: custom banned list + smart lockout (EV-013, 2026-11-28)
+- [ ] Optional: banned-word rejection as britt.green (try "Bluebonnet1!")
+- [ ] Registration campaign (deferred; first cut if behind)
 
 > Tip: screenshots outside full-screen mode, personal tabs closed; type only the filename in the Save box.

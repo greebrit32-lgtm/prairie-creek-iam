@@ -15,6 +15,9 @@
 | 2026-11-23 | User identities | Activate and verify license trial (Billing > Licenses) | ✅ EV-008 | |
 | 2026-11-24 | User identities | Dynamic membership rule, validate before save, reconcile count | ✅ EV-009 | |
 | 2026-11-24 | User identities | Group-based licensing (now in M365 admin center), check for assignment errors | ✅ EV-010 | |
+| 2026-11-28 | Authentication & access | Self-service password reset: scope, methods, registration, notifications, admin policy | ✅ EV-012 | |
+| 2026-11-28 | Authentication & access | Test SSPR as a user; read the SSPR audit trail | ✅ EV-012 | |
+| 2026-11-28 | Authentication & access | Custom banned passwords and smart lockout | ✅ EV-013 | |
 
 ## Review notes
 Takeaways from end-of-session practice questions (questions written by my AI tutor; I passed the real SC-300 in Nov 2026).
@@ -24,3 +27,4 @@ Takeaways from end-of-session practice questions (questions written by my AI tut
 | 2026-11-15 | Week 1: break-glass accounts, -WhatIf, attribute-based groups, Graph least privilege, separate admin account | `-WhatIf` changes **nothing** (not even disabled accounts); it only previews |
 | 2026-11-22 | Week 1 wrap-up: -WhatIf and audit logs, group owners, change tracking, evidence hashes, least-privilege scopes | owners **manage** a group, members **get the access**; no owner never removes access, it means no one is assigned to review it |
 | 2026-11-24 | Week 2 Steps 1–2: usage location fallback, role-assignable vs. dynamic groups, reconciliation evidence, M365 admin center license assignment, trial offers | group-based licensing **falls back to the tenant country** when usage location is missing (direct assignment fails). "free with payment details" + 1-year term **auto-converts to paid**; only the 1-month trial term expires on its own. Not all trials are equal: read the fine print |
+| 2026-11-28 | SSPR and banned passwords: admin policy vs. group scope, normalization, registration at sign-in, empty group, break-glass under admin policy | Admin SSPR policy is **separate and always on**: group scope applies to regular users only; admins (incl. break-glass) need 2 methods and can never be scoped out. Banned list: normalize then score (5 points to pass), so it blocks short variants, not every password containing the word. Registration "Yes" = prompted at sign-in |
