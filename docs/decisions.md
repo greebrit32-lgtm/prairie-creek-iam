@@ -192,3 +192,28 @@ Each entry: **Problem** → **What we set** → **Why** → **What I'd improve**
   accepted). A banned list supports MFA; it doesn't replace it.
 - **What I'd improve:** Run the rejection test as britt.green (try "Bluebonnet1!") and capture it. Add the mascot and
   street names once those exist in the district story.
+
+## 2026-11-29 — Risk-based Conditional Access: CA004 (sign-in risk) and CA005 (user risk)
+- **Problem:** A stolen password plus a clean-looking session gets past static MFA rules. ID Protection (P2) scores two
+  kinds of risk: sign-in risk (this sign-in looks suspicious: anonymous IP, impossible travel, password spray) and user
+  risk (the account looks compromised: leaked credentials, ongoing anomalies). Each needs a different response.
+- **What we set (both Report-only, both exclude CA-Excluded-Breakglass, All users, All resources):**
+  CA004 — sign-in risk High+Medium → Require multifactor authentication, session Sign-in frequency = Every time.
+  CA005 — user risk High → Require risk remediation, session Sign-in frequency = Every time. Built in Conditional
+  Access, not the legacy Identity Protection risk-policy pages (being retired). Evidence EV-015.
+- **Why these thresholds:** the cheaper the response, the lower the threshold. An MFA prompt is low friction, so CA004
+  catches Medium too. Forced remediation is disruptive and medium user risk is often a false positive, so CA005 is High
+  only and medium user risk goes to manual review (Risky users report).
+- **Why risk remediation, not "require password change":** password change assumes a password exists; remediation also
+  works for passkey/passwordless users (the Week 2 direction for admins and the restricted group). What If shows the
+  grant as "Authentication strength – Multifactor authentication": MFA is the first step of remediation.
+- **What If (all passed):** sign-in risk Medium → CA003 + CA004 only; user risk High → CA003 + CA005 only; Emergency
+  Access 01 with both risks High → 0 policies.
+- **Mistake caught:** CA004's Session showed "0 controls selected" after creation: "Every time" never saved. Without it
+  a risky sign-in can reuse an earlier MFA claim (or a stolen token's). Fixed, closed, reopened, verified. Second
+  setting this weekend that looked done and wasn't; verify-after-save is now a habit, not a tip.
+- **Why still Report-only:** CA003 already enforces MFA for everyone, so waiting costs little. Turn On 12/1 with the
+  restricted set after reviewing real sign-ins' Report-only tab (CA004/CA005 should show "Not applied" for normal
+  sign-ins).
+- **What I'd improve:** Add an alert on break-glass sign-ins (the compensating control for their exclusion). Review the
+  Risky users / Risky sign-ins reports weekly during the trial.

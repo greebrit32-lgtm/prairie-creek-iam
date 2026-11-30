@@ -29,5 +29,8 @@
 - [x] Password protection: custom banned list + smart lockout (EV-013, 2026-11-28)
 - [ ] Optional: banned-word rejection as britt.green (try "Bluebonnet1!")
 - [ ] Registration campaign (deferred; first cut if behind)
+- [x] CA004 and CA005: creation, policy list, policy details, edit views; CA004 missing-session finding and fix (EV-015, 2026-11-29)
+- [x] What If: sign-in risk Medium, user risk High, break-glass at maximum risk (EV-015, 2026-11-29)
+- [ ] 12/1: Sign-in log Report-only tab showing CA004/CA005 "Not applied" on normal sign-ins, then policies switched On
 
 > Tip: screenshots outside full-screen mode, personal tabs closed; type only the filename in the Save box.
