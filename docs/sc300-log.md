@@ -21,6 +21,10 @@
 | 2026-11-29 | ID Protection | Sign-in risk policy in Conditional Access (Medium+High → MFA, sign-in frequency every time) | ✅ EV-015 | |
 | 2026-11-29 | ID Protection | User risk policy in Conditional Access (High → require risk remediation) | ✅ EV-015 | |
 | 2026-11-29 | Authentication & access | What If with simulated sign-in and user risk, incl. break-glass at maximum risk | ✅ EV-015 | |
+| 2026-11-30 | Authentication & access | Authentication strengths (phishing-resistant MFA) scoped to a sensitive group | ✅ EV-016 | |
+| 2026-11-30 | Authentication & access | Named locations (countries) and location-based block | ✅ EV-016 | |
+| 2026-11-30 | Authentication & access | Session controls: sign-in frequency + persistent browser; device compliance in report-only | ✅ EV-016 | |
+| 2026-11-30 | Authentication & access | What If with country/IP to isolate one control | ✅ EV-016 | |
 
 ## Review notes
 Takeaways from end-of-session practice questions (questions written by my AI tutor; I passed the real SC-300 in Nov 2026).
@@ -32,3 +36,4 @@ Takeaways from end-of-session practice questions (questions written by my AI tut
 | 2026-11-24 | Week 2 Steps 1–2: usage location fallback, role-assignable vs. dynamic groups, reconciliation evidence, M365 admin center license assignment, trial offers | group-based licensing **falls back to the tenant country** when usage location is missing (direct assignment fails). "free with payment details" + 1-year term **auto-converts to paid**; only the 1-month trial term expires on its own. Not all trials are equal: read the fine print |
 | 2026-11-28 | SSPR and banned passwords: admin policy vs. group scope, normalization, registration at sign-in, empty group, break-glass under admin policy | Admin SSPR policy is **separate and always on**: group scope applies to regular users only; admins (incl. break-glass) need 2 methods and can never be scoped out. Banned list: normalize then score (5 points to pass), so it blocks short variants, not every password containing the word. Registration "Yes" = prompted at sign-in |
 | 2026-11-29 | Risk policies: user vs. sign-in risk, sign-in frequency every time, risk remediation vs. password change, thresholds, break-glass exclusion | **the cheaper the response, the lower the threshold** (MFA on Medium+High; forced remediation on High only, medium user risk to manual review). risk **is** calculated for admin and break-glass accounts; the **exclusion group** stops the policies, and it is safe only with compensating controls (strong separate credentials, no daily use, sign-in alerts) |
+| 2026-11-30 | Restricted CA set: block logic, policy combination, report-only gaps, session controls, phishing-resistant rollout | **sign-in frequency = a timer** (max session length even with the browser open); **persistent browser = whether closing the browser signs you out**. CUI needs both |
