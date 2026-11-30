@@ -25,3 +25,6 @@ evidence/raw/
 
 # Local lab settings (real tenant domain): never commit
 config/*.local.psd1
+
+# Private quiz scores
+docs/quiz-scores.local.md

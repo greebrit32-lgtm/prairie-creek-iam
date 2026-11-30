@@ -217,3 +217,27 @@ Each entry: **Problem** → **What we set** → **Why** → **What I'd improve**
   sign-ins).
 - **What I'd improve:** Add an alert on break-glass sign-ins (the compensating control for their exclusion). Review the
   Risky users / Risky sign-ins reports weekly during the trial.
+
+## 2026-11-30 — Restricted CA set for "Finance & Grants - Restricted" (CA006–CA009) and POAM-001
+- **Problem:** The restricted group is the CUI stand-in. Baseline MFA (CA003) is phishable (push fatigue, relay
+  pages), works from anywhere, and leaves long-lived sessions; CMMC-style data needs stricter, layered controls.
+- **What we set (all Report-only; Include Finance & Grants - Restricted; Exclude CA-Excluded-Breakglass; All resources):**
+  - Named location **US only** (Countries by IP, *not* trusted, unknown countries not included).
+  - **CA006** Grant = authentication strength **Phishing-resistant MFA** (passkeys are bound to the real site, so a
+    relayed code is useless: 3.5.4 replay resistance). Portal: a strength can't be combined with "Require MFA."
+  - **CA007** Network Include Any / Exclude US only → **Block**. Block what you don't want; "Include US + Grant" would
+    simply ignore foreign sign-ins. Limitation: IP-based, so a US VPN exit defeats it; one layer, not the defense.
+  - **CA008** Session only: sign-in frequency **4 hours** + persistent browser **Never persistent** (timer vs.
+    "closing the browser signs you out"; both are needed). Never persistent only works with All resources.
+  - **CA009** Grant = require compliant device, **Report-only permanently**: no Intune, so no device can be compliant.
+    Logged as **POAM-001** (3.1.18, risk M because CA006–CA008 compensate). Report-only still logs the gap's size.
+- **What If (all passed, EV-016):** Lucia (restricted) + Germany → CA003 + CA006/007/008/009; Lucia + US → same minus
+  CA007; Britt Green + Germany → CA003 only; Emergency Access 01 + Germany → 0. Country is the only variable between
+  A and B; user is the only variable between A and C.
+- **Portal notes:** CA007 showed "1 condition selected": the Locations condition counted twice during the Locations →
+  Network move (verified nothing else set). CA009 warned that report-only compliant-device policies may prompt macOS/
+  iOS/Android/Linux users for a device certificate; proceeded (fictional users), warn real users first.
+- **Rollout lesson:** restricted users have no passkeys, so CA006 On would lock them out. Real order: TAP → register
+  passkeys → confirm in the registration report → enforce. Decide CA006 enforcement on 12/1 with that in mind.
+- **What I'd improve:** Register a passkey for one restricted test user to prove CA006 end to end; add an IP-ranges
+  location for the district office if a trusted location is ever needed (never a whole country).

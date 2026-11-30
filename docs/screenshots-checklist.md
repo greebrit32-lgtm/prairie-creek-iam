@@ -32,5 +32,7 @@
 - [x] CA004 and CA005: creation, policy list, policy details, edit views; CA004 missing-session finding and fix (EV-015, 2026-11-29)
 - [x] What If: sign-in risk Medium, user risk High, break-glass at maximum risk (EV-015, 2026-11-29)
 - [ ] 12/1: Sign-in log Report-only tab showing CA004/CA005 "Not applied" on normal sign-ins, then policies switched On
+- [x] Named location "US only"; CA006–CA009 configs, grants, network, session, CA007 conditions check (EV-016, 2026-11-30)
+- [x] What If: restricted user abroad/home, regular user abroad, break-glass abroad (EV-016, 2026-11-30)
 
 > Tip: screenshots outside full-screen mode, personal tabs closed; type only the filename in the Save box.

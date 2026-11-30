@@ -34,6 +34,7 @@ All people and data are fictional. Never use real student, staff, or district na
 - **Repeat with a twist.** After I finish a task, give me a short variation to do on my own
   (for example, a second policy for a different group) and check my work afterward.
 - **Quiz me.** At the end of each session, ask me 5 SC-300-style questions on what we did,
+  (scores go only in `docs/quiz-scores.local.md`, which is gitignored; the public log keeps takeaways, never scores)
   one at a time, and explain any I miss.
 - **Keep it plain.** Define jargon the first time you use it. I'm new to IT but not to systems thinking.
 - **Map it.** For each feature, name the NIST SP 800-171 Rev 2 requirement(s) it supports and whether
@@ -164,7 +165,7 @@ Week 1, in progress (started 2026-11-09).
   Mesquite 4/4, done solo). High School group has NO owner (others have britt.admin, added by hand; the portal does
   not add owners automatically). Set owners for all three in Week 4 (campus principal as business owner).
 - Copy-paste into portal name fields has added trailing spaces twice: type names by hand.
-- Week 1 complete (wrap-up quiz, EV-005–007 pushed). Week 2 started 2026-11-23: P2 trial via M365 checkout
+- Week 1 complete (wrap-up quiz done, EV-005–007 pushed). Week 2 started 2026-11-23: P2 trial via M365 checkout
   (card required, auto-converts 2026-12-23 at $10.50/user/mo). Use britt.admin, qty 10, turn recurring billing OFF
   immediately, screenshot it, re-check on 2026-12-20.
 - Planned chapter "AI Agent Identity Security" (Entra Agent ID, preview) right after Week 3. Britt approved one month
