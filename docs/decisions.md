@@ -241,3 +241,17 @@ Each entry: **Problem** → **What we set** → **Why** → **What I'd improve**
   passkeys → confirm in the registration report → enforce. Decide CA006 enforcement on 12/1 with that in mind.
 - **What I'd improve:** Register a passkey for one restricted test user to prove CA006 end to end; add an IP-ranges
   location for the district office if a trusted location is ever needed (never a whole country).
+
+## 2026-12-02 — Enforcing CA004, CA005, CA007, CA008 after report-only review (EV-017)
+- **Problem:** Report-only policies protect nothing. They needed real sign-in data, not only What If, before enforcement.
+- **Evidence reviewed:** Two britt.green sign-ins to My Apps. A wrong password failed with **50126** before any CA
+  evaluation (CA runs only after the first factor). The success met CA003 with an existing MFA claim in the token.
+  The Report-only tab showed CA004–CA009 "Not applied" (no risk; not in the restricted group): **no impact on regular staff.**
+- **Decision (Britt approved):** **On:** CA007 (geo-block; makes the "block outside the U.S." résumé bullet true),
+  CA004 (MFA on medium+high sign-in risk), CA005 (remediation on high user risk), CA008 (4-hour sign-in, no persistent
+  browser). **Stay Report-only:** CA006 (restricted users have no passkeys, so On = lockout; real order: TAP → register
+  passkeys → registration report → enforce), CA009 (no Intune; POAM-001).
+- **Portal note:** The first CA005 save didn't apply (state Report-only, no modified date). Always re-check the policy list after saving.
+- **Risk accepted:** CA005 self-remediation depends on users being able to do MFA plus SSPR (EV-012). An at-risk user
+  without MFA registered would be blocked. Break-glass is excluded from every policy.
+- **What I'd improve:** Do a live restricted-user sign-in (Lucia) to see CA007/CA008 enforce in the log, not only in What If.

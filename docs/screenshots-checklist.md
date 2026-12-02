@@ -31,7 +31,7 @@
 - [ ] Registration campaign (deferred; first cut if behind)
 - [x] CA004 and CA005: creation, policy list, policy details, edit views; CA004 missing-session finding and fix (EV-015, 2026-11-29)
 - [x] What If: sign-in risk Medium, user risk High, break-glass at maximum risk (EV-015, 2026-11-29)
-- [ ] 12/1: Sign-in log Report-only tab showing CA004/CA005 "Not applied" on normal sign-ins, then policies switched On
+- [x] Sign-in log (success + 50126 failure): Conditional access and Report-only tabs; CA004, CA005, CA007, CA008 switched On (EV-017, 2026-12-02)
 - [x] Named location "US only"; CA006–CA009 configs, grants, network, session, CA007 conditions check (EV-016, 2026-11-30)
 - [x] What If: restricted user abroad/home, regular user abroad, break-glass abroad (EV-016, 2026-11-30)
 
