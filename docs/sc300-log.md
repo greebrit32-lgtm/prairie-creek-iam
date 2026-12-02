@@ -25,6 +25,7 @@
 | 2026-11-30 | Authentication & access | Named locations (countries) and location-based block | ✅ EV-016 | |
 | 2026-11-30 | Authentication & access | Session controls: sign-in frequency + persistent browser; device compliance in report-only | ✅ EV-016 | |
 | 2026-11-30 | Authentication & access | What If with country/IP to isolate one control | ✅ EV-016 | |
+| 2026-12-02 | Authentication & access | Read sign-in logs: Conditional access vs. Report-only tabs, error 50126, MFA claim in token; enforce CA004, CA005, CA007, CA008 after review | ✅ EV-017 | |
 
 ## Review notes
 Takeaways from end-of-session practice questions (questions written by my AI tutor; I passed the real SC-300 in Nov 2026).
@@ -37,3 +38,4 @@ Takeaways from end-of-session practice questions (questions written by my AI tut
 | 2026-11-28 | SSPR and banned passwords: admin policy vs. group scope, normalization, registration at sign-in, empty group, break-glass under admin policy | Admin SSPR policy is **separate and always on**: group scope applies to regular users only; admins (incl. break-glass) need 2 methods and can never be scoped out. Banned list: normalize then score (5 points to pass), so it blocks short variants, not every password containing the word. Registration "Yes" = prompted at sign-in |
 | 2026-11-29 | Risk policies: user vs. sign-in risk, sign-in frequency every time, risk remediation vs. password change, thresholds, break-glass exclusion | **the cheaper the response, the lower the threshold** (MFA on Medium+High; forced remediation on High only, medium user risk to manual review). risk **is** calculated for admin and break-glass accounts; the **exclusion group** stops the policies, and it is safe only with compensating controls (strong separate credentials, no daily use, sign-in alerts) |
 | 2026-11-30 | Restricted CA set: block logic, policy combination, report-only gaps, session controls, phishing-resistant rollout | **sign-in frequency = a timer** (max session length even with the browser open); **persistent browser = whether closing the browser signs you out**. CUI needs both |
+| 2026-12-02 | Enforcing CA after report-only review: result tabs, token claims, evaluation order, passkey rollout, user-risk remediation | once a policy is On its result moves to the **Conditional access** tab; CA runs only **after** the password succeeds (a 50126 failure shows every policy Not applied); register passkeys **before** enforcing phishing-resistant MFA |
