@@ -255,3 +255,13 @@ Each entry: **Problem** → **What we set** → **Why** → **What I'd improve**
 - **Risk accepted:** CA005 self-remediation depends on users being able to do MFA plus SSPR (EV-012). An at-risk user
   without MFA registered would be blocked. Break-glass is excluded from every policy.
 - **What I'd improve:** Do a live restricted-user sign-in (Lucia) to see CA007/CA008 enforce in the log, not only in What If.
+
+## 2026-12-03: Dynamic campus staff groups (EV-018)
+- **Problem:** The Week 1 campus groups are static. Someone has to remember to add and remove people when they're hired, change jobs, or move campuses. Forgetting means stale access.
+- **What we set:** "Bluebonnet Middle School - Staff (Dynamic)" and "Prairie Creek High School - Staff (Dynamic)", Security, Dynamic User. Rule: `(user.department -eq "<campus>") and (user.jobTitle -ne "Student")`. HR-sourced attributes now drive membership.
+- **Why:** If an HR attribute changes, Entra re-evaluates the rule, so access follows the person. This is the "mover" half of joiner-mover-leaver. Excluding by job title keeps students out of staff resources without listing every staff title.
+- **Testing:** Validate Rules before saving, with both positive and negative cases (right campus/staff, right campus/student, wrong campus). Bluebonnet = 4, matching the static group. High School = 6.
+- **Mistake caught by validation:** First High School rule used `user.userType -eq "student"`. `userType` only holds Member/Guest, and `-eq` selects instead of excludes, so every test user showed Not in group. Fixed before saving. Validate first, always.
+- **Portal notes:** The 12/2 Bluebonnet form was never created (Create not clicked); always confirm in All groups. **+ Add members** still shows on dynamic groups, so check **Membership type** on Overview instead.
+- **Risk:** Membership depends on clean HR data. A typo in department (or a trailing space, seen in Week 1) silently drops someone. Rule processing can lag minutes.
+- **What I'd improve:** Build Mesquite Elementary the same way; retire the static groups after the mover test; set campus principals as business owners (Week 4); use `-in` or an extension attribute if job titles multiply.

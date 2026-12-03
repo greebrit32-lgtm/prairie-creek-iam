@@ -34,5 +34,6 @@
 - [x] Sign-in log (success + 50126 failure): Conditional access and Report-only tabs; CA004, CA005, CA007, CA008 switched On (EV-017, 2026-12-02)
 - [x] Named location "US only"; CA006–CA009 configs, grants, network, session, CA007 conditions check (EV-016, 2026-11-30)
 - [x] What If: restricted user abroad/home, regular user abroad, break-glass abroad (EV-016, 2026-11-30)
+- [x] Dynamic campus groups: Bluebonnet form, rule, validation, members, overview; High School twist (wrong rule caught, fixed validation, overview) (EV-018, 2026-12-03)
 
 > Tip: screenshots outside full-screen mode, personal tabs closed; type only the filename in the Save box.
