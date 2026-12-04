@@ -1,0 +1,9 @@
+Signed in as britt.admin (scopes: Application.Read.All, Group.Read.All, GroupMember.Read.All, GroupMember.ReadWrite.All, openid, Policy.Read.All, profile, RoleManagement.Read.Directory, User.Read.All, User.ReadWrite.All, User-LifeCycleInfo.Read.All, User-LifeCycleInfo.ReadWrite.All, email)
+
+App: PCISD Gradebook   Assignment required: True
+
+PrincipalDisplayName                        PrincipalType Role    AssignedUtc
+--------------------                        ------------- ----    -----------
+Bluebonnet Middle School - Staff (Dynamic)  Group         Teacher 2026-12-04 03:48
+PCISD - Students (Dynamic)                  Group         Student 2026-12-04 11:35
+Prairie Creek High School - Staff (Dynamic) Group         Teacher 2026-12-04 03:49
