@@ -27,6 +27,7 @@
 | 2026-11-30 | Authentication & access | What If with country/IP to isolate one control | ✅ EV-016 | |
 | 2026-12-02 | Authentication & access | Read sign-in logs: Conditional access vs. Report-only tabs, error 50126, MFA claim in token; enforce CA004, CA005, CA007, CA008 after review | ✅ EV-017 | |
 | 2026-12-03 | User identities | Dynamic user groups: rule syntax (department + jobTitle, -eq/-ne), Validate Rules with positive/negative cases, processing status | ✅ EV-018 | |
+| 2026-12-04 | Workload identities | App registration, app roles (Users/Groups), group-based role assignment on the enterprise app, assignment required; verified with read-only Graph | ✅ EV-019 | |
 
 ## Review notes
 Takeaways from end-of-session practice questions (questions written by my AI tutor; I passed the real SC-300 in Nov 2026).
