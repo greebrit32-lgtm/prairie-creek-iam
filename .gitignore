@@ -28,3 +28,6 @@ config/*.local.psd1
 
 # Private quiz scores
 docs/quiz-scores.local.md
+
+# Claude Code instructions (personal notes): keep local
+CLAUDE.md
