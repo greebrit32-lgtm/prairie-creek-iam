@@ -36,5 +36,6 @@
 - [x] What If: restricted user abroad/home, regular user abroad, break-glass abroad (EV-016, 2026-11-30)
 - [x] Dynamic campus groups: Bluebonnet form, rule, validation, members, overview; High School twist (wrong rule caught, fixed validation, overview) (EV-018, 2026-12-03)
 - [x] Gradebook: registration, app roles, group assignments, assignment required, Edit Assignment (Teacher); students dynamic group validation + 10 members; Graph assignment output (EV-019, 2026-12-04)
+- [x] Grants Portal: properties (assignment required), users and groups (restricted only), Lucia vs Hannah Applications, britt.green My Apps + passkey interrupt + direct-link SSO limitation; Graph output (EV-020, 2026-12-05)
 
 > Tip: screenshots outside full-screen mode, personal tabs closed; type only the filename in the Save box.

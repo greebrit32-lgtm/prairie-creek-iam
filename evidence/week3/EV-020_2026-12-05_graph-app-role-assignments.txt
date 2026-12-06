@@ -1,0 +1,9 @@
+Signed in as britt.admin (scopes: Application.Read.All, Group.Read.All, GroupMember.Read.All, GroupMember.ReadWrite.All, openid, Policy.Read.All, profile, RoleManagement.Read.Directory, User.Read.All, User.ReadWrite.All, User-LifeCycleInfo.Read.All, User-LifeCycleInfo.ReadWrite.All, email)
+
+App: Grants Portal   Assignment required: True
+
+PrincipalDisplayName          PrincipalType Role AssignedUtc
+--------------------          ------------- ---- -----------
+Finance & Grants - Restricted Group         User 2026-12-06 00:31
+
+
