@@ -9,7 +9,7 @@ I'm a 14-year high school teacher moving into IAM. I hold **Microsoft SC-300 (Id
 Administrator)** and **CompTIA Security+ (SY0-701)**. This lab puts those skills into practice and shows how
 I build, test, and evidence identity controls.
 
-> **Status: Weeks 1–2 complete, Week 3 in progress** (5-week plan). 20 evidence items logged so far.
+> **Status: Weeks 1–2 complete, Week 3 in progress** (5-week plan). 21 evidence items logged so far.
 
 ## What this demonstrates
 
@@ -18,7 +18,8 @@ I build, test, and evidence identity controls.
 - **A restricted "CUI" group** (Finance & Grants) with its own stricter policies: phishing-resistant MFA,
   U.S.-only sign-in, 4-hour sessions with no persistent browser, and a documented POA&M for device compliance.
 - **Least privilege:** separate admin and daily accounts, dynamic groups driven by HR attributes, app roles
-  assigned to groups, and an app only the restricted group can open (tested with an unassigned user).
+  assigned to groups, an app only the restricted group can open (tested with an unassigned user), and campus
+  admins scoped to their own campus through administrative units, with CUI-group accounts locked in a restricted management AU.
 - **Authentication:** Authenticator with number matching, Temporary Access Pass, passkeys, self-service
   password reset, custom banned passwords, and risk-based policies (Entra ID Protection).
 - **Graph PowerShell:** bulk provisioning of 33 users from CSV, group membership automation, and read-only
@@ -37,7 +38,7 @@ I build, test, and evidence identity controls.
 | Authentication methods | ✅ Done | Authenticator, TAP, passkeys (EV-011); SSPR with live reset test (EV-012); banned passwords + smart lockout (EV-013) |
 | Conditional Access | ✅ Done | CA001–CA005 baseline + risk policies (EV-014, EV-015); CA006–CA009 restricted set (EV-016); enforcement after sign-in log review (EV-017) |
 | Dynamic groups & apps | ✅ Done | Campus dynamic groups (EV-018); Gradebook app roles Teacher/Student (EV-019); Grants Portal restricted to one group (EV-020) |
-| Administrative units, scoped roles, mover test | 🔄 Week 3 | |
+| Administrative units, scoped roles, mover test | 🔄 Week 3 | Campus AUs with scoped Helpdesk Administrator; restricted management AU protects CUI-group accounts (EV-021). Mover test next |
 | Access packages, guests, access reviews, offboarding | 📅 Week 4 | |
 | PIM, logs/KQL, Secure Score, final control mapping & POA&M | 📅 Week 5 | |
 
