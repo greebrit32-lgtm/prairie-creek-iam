@@ -38,5 +38,6 @@
 - [x] Gradebook: registration, app roles, group assignments, assignment required, Edit Assignment (Teacher); students dynamic group validation + 10 members; Graph assignment output (EV-019, 2026-12-04)
 - [x] Grants Portal: properties (assignment required), users and groups (restricted only), Lucia vs Hannah Applications, britt.green My Apps + passkey interrupt + direct-link SSO limitation; Graph output (EV-020, 2026-12-05)
 - [x] Admin units: Bluebonnet + High School properties, rule, users, scoped Helpdesk assignments (Sandra, Gloria); restricted management AU properties + 4 users; Lucia password reset blocked (EV-021, 2026-12-06)
+- [x] Mover test: Brent Holloway AUs + groups before, department change, groups after (static remains), AUs after, groups after static removed (EV-022, 2026-12-06)
 
 > Tip: screenshots outside full-screen mode, personal tabs closed; type only the filename in the Save box.

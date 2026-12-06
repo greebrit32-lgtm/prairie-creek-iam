@@ -293,3 +293,11 @@ Each entry: **Problem** → **What we set** → **Why** → **What I'd improve**
 - **Verification:** As britt.admin (Global Admin, nothing scoped to the restricted AU), Lucia's page shows a restricted management banner and Reset password is refused.
 - **Portal notes:** AUs have no Validate Rules tab. Check the Users list after saving. The PIM assignment list can show "No results" until you click Refresh. Restricted management can only be turned on when the AU is created.
 - **What I'd improve:** Convert campus assignments from Active/Permanent to Eligible with approval (Week 5 PIM). Name a scoped admin for the restricted AU (e.g. a Finance & Grants helpdesk role). Keep restricted AU membership in sync with the restricted group (access review, Week 4). Build a Mesquite Elementary AU.
+
+## 2026-12-06: Mover test, Brent Holloway Bluebonnet → High School (EV-022)
+- **Problem:** When staff change jobs or campuses, their old access tends to stay. That's privilege creep, the most common mover failure.
+- **What we did:** Changed one HR attribute, Brent Holloway's **Department**, from Bluebonnet Middle School to `Prairie Creek High School`. No other admin action.
+- **Result:** Within minutes he left the Bluebonnet AU and dynamic staff group and joined the High School AU and staff group. Scoped password-reset rights moved from Sandra to Gloria. He kept the Gradebook **Teacher** role (assigned to both campus staff groups) and his P2 license.
+- **Finding:** The Week 1 **static** "Bluebonnet Middle School - Staff" group kept him, because static groups only change when a person changes them. It grants nothing today, but anything added to it later would reach someone who no longer works at that campus. Removed by hand.
+- **Decision:** Kept the transfer (didn't revert) and updated the roster CSV so it still matches the tenant. Employee ID M1002 stays, as IDs normally do on transfer.
+- **What I'd improve:** Retire the static campus groups and grant campus resources only to dynamic groups; until then, add "check static groups" to the mover checklist. Week 4 access reviews will catch anything missed.

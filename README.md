@@ -9,7 +9,7 @@ I'm a 14-year high school teacher moving into IAM. I hold **Microsoft SC-300 (Id
 Administrator)** and **CompTIA Security+ (SY0-701)**. This lab puts those skills into practice and shows how
 I build, test, and evidence identity controls.
 
-> **Status: Weeks 1–2 complete, Week 3 in progress** (5-week plan). 21 evidence items logged so far.
+> **Status: Weeks 1–3 complete, Week 4 next** (5-week plan). 22 evidence items logged so far.
 
 ## What this demonstrates
 
@@ -38,7 +38,7 @@ I build, test, and evidence identity controls.
 | Authentication methods | ✅ Done | Authenticator, TAP, passkeys (EV-011); SSPR with live reset test (EV-012); banned passwords + smart lockout (EV-013) |
 | Conditional Access | ✅ Done | CA001–CA005 baseline + risk policies (EV-014, EV-015); CA006–CA009 restricted set (EV-016); enforcement after sign-in log review (EV-017) |
 | Dynamic groups & apps | ✅ Done | Campus dynamic groups (EV-018); Gradebook app roles Teacher/Student (EV-019); Grants Portal restricted to one group (EV-020) |
-| Administrative units, scoped roles, mover test | 🔄 Week 3 | Campus AUs with scoped Helpdesk Administrator; restricted management AU protects CUI-group accounts (EV-021). Mover test next |
+| Administrative units, scoped roles, mover test | ✅ Done | Campus AUs with scoped Helpdesk Administrator; restricted management AU protects CUI-group accounts (EV-021); mover test: one HR change moved AU, groups and app role, and exposed a stale static group (EV-022) |
 | Access packages, guests, access reviews, offboarding | 📅 Week 4 | |
 | PIM, logs/KQL, Secure Score, final control mapping & POA&M | 📅 Week 5 | |
 
@@ -66,7 +66,7 @@ I build, test, and evidence identity controls.
 - **Redaction:** originals stay local (gitignored); only redacted copies are published. Rules in
   [`evidence/README.md`](evidence/README.md).
 - **Negative testing, not just screenshots:** e.g. EV-002 reconciles the tenant against the approved roster;
-  EV-017 reads real sign-in logs before enforcing policies; EV-020 confirms an unassigned user can't see the restricted app.
+  EV-017 reads real sign-in logs before enforcing policies; EV-020 confirms an unassigned user can't see the restricted app; EV-022 moves a user between campuses and finds the access that didn't follow.
 - **Decisions log:** [`docs/decisions.md`](docs/decisions.md): for each feature, the problem, what was set, why, and what I'd improve.
 
 ## Scripts (Microsoft Graph PowerShell)
