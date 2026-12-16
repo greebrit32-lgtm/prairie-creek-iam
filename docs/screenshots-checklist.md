@@ -39,5 +39,10 @@
 - [x] Grants Portal: properties (assignment required), users and groups (restricted only), Lucia vs Hannah Applications, britt.green My Apps + passkey interrupt + direct-link SSO limitation; Graph output (EV-020, 2026-12-05)
 - [x] Admin units: Bluebonnet + High School properties, rule, users, scoped Helpdesk assignments (Sandra, Gloria); restricted management AU properties + 4 users; Lucia password reset blocked (EV-021, 2026-12-06)
 - [x] Mover test: Brent Holloway AUs + groups before, department change, groups after (static remains), AUs after, groups after static removed (EV-022, 2026-12-06)
+- [x] Agent ID day 1: Entra agents overview (508 registry / 0 identities), M365 agent registry, blueprints (0), lifecycle policy (default disabled), User settings before/after (agent blueprints Yes → No), audit entry, blueprint overview/properties, linked identity, sponsors before/after on blueprint, principal and identity, identity no permissions (EV-023, 2026-12-08)
+- [x] Owners: 3 campus staff groups, PCISD Gradebook (2), Grants Portal (2), audit Add owner to group / service principal (EV-025, 2026-12-15)
+- [x] Restricted group access review: reviewer decisions, group members after apply, restricted AU before/after Lucia removed (EV-026, 2026-12-16)
+- [ ] (optional) Lucia decision Details showing the justification text; review Overview showing Applied
+- [ ] Audit entries for the second app owners (Marcus Whitfield, Lorraine Medford); open one "Add owner to group" Failure and capture the full Status Reason
 
 > Tip: screenshots outside full-screen mode, personal tabs closed; type only the filename in the Save box.

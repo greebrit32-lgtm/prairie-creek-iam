@@ -31,6 +31,7 @@ silently never be committed. Use alternatives like `pwd-policy`, `auth-methods`,
 |---|---|---|
 | `raw/` | Original, unredacted captures | **No** (gitignored) |
 | `week1/` … `week5/` | Redacted copies, safe to publish | Yes |
+| `agent-id/` | Redacted copies for the AI Agent Identity chapter (EV-023+) | Yes |
 | `evidence-register.csv` | One row per evidence item | Yes |
 
 ## Workflow (every item)
