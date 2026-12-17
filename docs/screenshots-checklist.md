@@ -42,6 +42,9 @@
 - [x] Agent ID day 1: Entra agents overview (508 registry / 0 identities), M365 agent registry, blueprints (0), lifecycle policy (default disabled), User settings before/after (agent blueprints Yes → No), audit entry, blueprint overview/properties, linked identity, sponsors before/after on blueprint, principal and identity, identity no permissions (EV-023, 2026-12-08)
 - [x] Owners: 3 campus staff groups, PCISD Gradebook (2), Grants Portal (2), audit Add owner to group / service principal (EV-025, 2026-12-15)
 - [x] Restricted group access review: reviewer decisions, group members after apply, restricted AU before/after Lucia removed (EV-026, 2026-12-16)
+- [x] PIM: Helpdesk Admin role settings (modified + details), Sandra Eligible (Bluebonnet), Active tab before/after removing her permanent assignment, Sandra's My roles (eligible, active empty, activated with end time), request Pending approval, Resource audit timeline (EV-027, 2026-12-17)
+- [x] Deleted-user incident: Active tab after delete, audit log Delete user by britt.admin, Eligible intact after restore, Sandra permanent Active restored (EV-028, 2026-12-17)
+- [ ] (optional) PIM approval row details (justification); Sandra's Expired assignments after 10:50; Sandra's AU membership and Bluebonnet group ownership after restore
 - [ ] (optional) Lucia decision Details showing the justification text; review Overview showing Applied
 - [ ] Audit entries for the second app owners (Marcus Whitfield, Lorraine Medford); open one "Add owner to group" Failure and capture the full Status Reason
 

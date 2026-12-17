@@ -331,3 +331,16 @@ Each entry: **Problem** → **What we set** → **Why** → **What I'd improve**
 - **Recommendations are hints:** the review flagged all 4 people as "Deny, inactive user", because lab accounts never sign in. Accepting the recommendations would have locked out the whole finance team. A human decided based on job role and wrote down why.
 - **Finding:** the review fixed the group but not the **restricted management AU**, which holds the same people through a separate hand-kept list. Lucia stayed there until removed by hand. Any control that copies a list by hand drifts out of sync.
 - **What I'd improve:** make the restricted group's business owner (Lorraine) the reviewer, with a different approver for her own access; use dynamic AU membership or a scheduled sync check so the AU follows the group; run the review quarterly.
+
+## 2026-12-17: PIM: Sandra's helpdesk role from standing to just-in-time (EV-027)
+- **Problem:** Sandra held Helpdesk Administrator (scoped to Bluebonnet Middle) as a permanent Active assignment: admin powers 24/7, even when asleep or on vacation. If her password were phished, the attacker would get a helpdesk admin who can reset other people's passwords.
+- **What we set (role settings, Helpdesk Administrator):** activation lasts at most 4 hours; needs MFA, a written reason and approval (approver: britt.admin); permanent Active assignments are no longer allowed. Sandra is now **Eligible**: she owns the role but has to ask to turn it on.
+- **Test:** Sandra requested 1 hour with reason "Ticket #1042" → Pending approval → britt.admin approved → active 9:50 to 10:50 AM, then off on its own. PIM Resource audit shows every step with a name, time, reason and scope.
+- **Finding:** changing the role settings did **not** change existing assignments. Gloria (High School) is still permanent Active. Policy changes don't clean up standing access; someone has to.
+- **What I'd improve:** move Gloria to Eligible; make the two daily Global Admin accounts Eligible too (break-glass stays permanent); use an approver group that excludes the requester's own admin chain; require MFA on active assignment; apply the same settings to every privileged role, not just one.
+
+## 2026-12-17: Deleted the user instead of the role assignment (EV-028)
+- **What happened:** On 12/16 the step was "remove Sandra's Active assignment." britt.admin deleted **Sandra's user account** instead (2:41 PM). The Active tab no longer listed her, so it looked like success.
+- **How it was found:** the next morning Sandra wasn't in All users. Deleted users showed only her; the audit log showed "Delete user" by britt.admin at 2:41:23 PM.
+- **Recovery:** restored from Deleted users (soft-delete keeps users 30 days). Her Eligible assignment came back, and so did her **permanent Active admin role**. Her first activation then failed ("role assignment already exists") because she already had the role. The permanent assignment was removed by hand.
+- **Lessons:** read the page title before clicking Delete (a user page deletes the person; the Assignments page deletes only the assignment). After any restore, re-check the account's roles, groups and AUs, because a restore brings back standing access too. The audit log turned a confusing problem into a clear timeline. This also covers the planned soft-delete/restore recovery test.
